@@ -1,0 +1,129 @@
+{
+  "info": {
+    "name": "Agro Link API",
+    "description": "API endpoints for Agro Link platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3002/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3002",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Create Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Just planted my first organic tomatoes! 🍅\",\n  \"userId\": \"user123\",\n  \"hashtags\": [\"organic\", \"tomatoes\", \"farming\"]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3002/api/posts",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3002",
+          "path": ["api", "posts"]
+        }
+      }
+    },
+    {
+      "name": "Get All Posts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3002/api/posts?limit=20",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3002",
+          "path": ["api", "posts"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "20"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Post by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3002/api/posts/:postId",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3002",
+          "path": ["api", "posts", ":postId"],
+          "variable": [
+            {
+              "key": "postId",
+              "value": "your-post-id"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Comment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"postId\": \"your-post-id\",\n  \"content\": \"Great post! Looking forward to seeing your harvest.\",\n  \"userId\": \"user456\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3002/api/comments",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3002",
+          "path": ["api", "comments"]
+        }
+      }
+    },
+    {
+      "name": "Get Comments by Post ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3002/api/comments/:postId",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3002",
+          "path": ["api", "comments", ":postId"],
+          "variable": [
+            {
+              "key": "postId",
+              "value": "your-post-id"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
